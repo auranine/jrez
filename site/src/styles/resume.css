@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ─── Design tokens ─────────────────────────────────── */
+:root {
+  --accent:       #4A90D9;
+  --text:         #1a1a1a;
+  --text-muted:   #555;
+  --text-muted-more:   #959595;
+  --rule:         #1a1a1a;
+  --page-width:   816px;   /* US Letter at 96dpi */
+  --page-padding: 52px;
+  --font:         'Noto Sans', 'Noto Colr Emoji Glyf', -apple-system, Arial, sans-serif;
+}
+
+/* ─── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Page shell ────────────────────────────────────── */
+html { background: #e8e8e8; }
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: var(--page-width);
+  min-height: 1056px; /* Letter height at 96dpi */
+  margin: 32px auto;
+  background: #fff;
+  padding: var(--page-padding);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  position: relative;
+}
+
+/* ─── Header ────────────────────────────────────────── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 3fr auto;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  position: relative;
+}
+
+/* vertical accent bar — right edge of header */
+.header::after {
+  content: '';
+  position: absolute;
+  right: 100px; /* bleeds to page edge */
+  top: -14px;
+  width: 4px;
+  height: calc(100% + 8px);
+  background: var(--accent);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: .75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.contact a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nameblock {
+  text-align: center;
+}
+
+.nameblock .name {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.nameblock .title {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 5px;
+  color: var(--accent);
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── Section ───────────────────────────────────────── */
+.section {
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ─── Summary ───────────────────────────────────────── */
+.summary p {
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+/* ─── Experience entry ──────────────────────────────── */
+.experience-entry {
+  margin-bottom: 10px;
+}
+
+.experience-entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-meta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted-more);
+  margin-bottom: 2px;
+}
+
+.entry-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.entry-title .company {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Subsection (Leadership & Culture, etc.) */
+.bullet-group {
+  margin-bottom: 3px;
+}
+
+.bullet-group-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  margin-top: 4px;
+}
+
+.bullet-list {
+  list-style: none;
+  padding: 0;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 1.5px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bullet-list li::before {
+  content: '•';
+  position: absolute;
+  left: 3px;
+  top: 0;
+  font-size: 0.5625rem;
+  line-height: 1.6;
+  color: var(--accent);
+}
+
+.entry-tech {
+  margin-top: 5px;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.entry-tech strong {
+  font-weight: 700;
+}
+
+/* ─── Education ─────────────────────────────────────── */
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.education-item {
+  font-size: 0.7rem;
+}
+
+.education-item .edu-credential {
+  font-weight: 700;
+}
+
+.education-item .edu-note {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
+/* ─── Additional info ───────────────────────────────── */
+.additional-info p {
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+/* ─── Print ─────────────────────────────────────────── */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.5in 0.54in;
+  }
+
+  /* force background colors and images to print */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html {
+    background: #fff;
+  }
+
+  body {
+    font-size: 9.5pt;
+  }
+
+  .section {
+    margin-bottom: 12px;
+  }
+
+  .experience-entry {
+    margin-bottom: 10px;
+  }
+
+  .bullet-group {
+    margin-bottom: 3px;
+  }
+
+  .bullet-list li {
+    margin-bottom: 1px;
+  }
+
+  .page {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* blue bar: bleed to @page right margin edge */
+  .header::after {
+    right: -0.54in;
+    width: 4pt;
+  }
+
+  /* lock logo size so grid auto column doesn't collapse */
+  .logo {
+    width: 54pt;
+    height: 54pt;
+    min-width: 54pt;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* keep individual entries together — but NEVER on whole sections,
+     which are too long and cause the browser to hide the content */
+  .experience-entry {
+    break-inside: avoid;
+  }
+
+  /* prevent orphaned headings — always keep heading with first entry */
+  .section-heading {
+    break-after: avoid;
+  }
+}

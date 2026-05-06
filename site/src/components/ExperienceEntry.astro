@@ -1,0 +1,35 @@
+---
+import type { Experience } from '../data/types';
+
+interface Props {
+  entry: Experience;
+}
+
+const { entry } = Astro.props;
+---
+
+<div class="experience-entry">
+  <div class="entry-meta">{entry.dates}</div>
+  <div class="entry-title">
+    <span class="company">{entry.company}</span> :: {entry.title}
+  </div>
+
+  {entry.groups.map((group) => (
+    <div class="bullet-group">
+      {group.heading && (
+        <div class="bullet-group-heading">{group.heading}</div>
+      )}
+      <ul class="bullet-list">
+        {group.bullets.map((bullet) => (
+          <li>{bullet}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  {entry.tech && (
+    <p class="entry-tech">
+      <strong>Tech:</strong> {entry.tech}
+    </p>
+  )}
+</div>

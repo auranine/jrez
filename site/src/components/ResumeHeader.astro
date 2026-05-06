@@ -1,0 +1,28 @@
+---
+import type { Resume } from '../data/types';
+
+interface Props {
+  resume: Resume;
+}
+
+const { resume } = Astro.props;
+const { name, title, contact } = resume;
+---
+
+<header class="header">
+  <div class="contact">
+    <span>{contact.location}</span>
+    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    <span>{contact.phone}</span>
+    {contact.linkedin && <a href={`https://${contact.linkedin}`}>{contact.linkedin}</a>}
+  </div>
+
+  <div class="nameblock">
+    <div class="name">{name}</div>
+    <div class="title">{title}</div>
+  </div>
+
+  <div class="logo">
+    <img src="/jr-logo-mark.png" alt="JR logo" />
+  </div>
+</header>

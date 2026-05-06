@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext \"/Volumes/CORSAIR/PERSONAL/rez/Johnny_Rivera_Master_Resume.pdf\" -)",
+      "Bash(pdftotext *)",
+      "WebFetch(domain:resume.co)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:4321)",
+      "Bash(convert jr-logo.png -trim +repage -resize 200x200 jr-logo-mark.png)",
+      "Bash(sips --getProperty pixelHeight --getProperty pixelWidth /Users/jrivera/Documents/ObsidianFiles/Personal/site/public/jr-logo.png)",
+      "Bash(sips --cropToHeightWidth 115 115 --padToHeightWidth 115 115 /Users/jrivera/Documents/ObsidianFiles/Personal/site/public/jr-logo.png --out /Users/jrivera/Documents/ObsidianFiles/Personal/site/public/jr-logo-mark.png)",
+      "Bash(python3 -)",
+      "Bash(pip3 install *)",
+      "Bash(python3 -c \"from PIL import Image; print\\('ok'\\)\")",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
